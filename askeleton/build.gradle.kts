@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "io.github.ibabyblue"
-version = "0.2.0"
+version = "0.2.1"
 
 android {
     namespace = "com.ibabyblue.askeleton"
@@ -63,7 +63,7 @@ afterEvaluate {
                 artifactId = "askeleton"
                 pom {
                     name = "ASkeleton"
-                    description = "Synchronized slot-level skeleton loading states for Jetpack Compose and Android Views."
+                    description = "Synchronized slot-level skeleton loading states for Jetpack Compose."
                     url = "https://github.com/ibabyblue/ASkeleton"
                     licenses {
                         license {

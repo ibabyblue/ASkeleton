@@ -2,9 +2,9 @@
 
 The Example application is an integration catalog outside the published AAR. Its UI and layouts are written entirely in Kotlin.
 
-The Compose lab demonstrates inherited appearance, shape clipping, multiline bars, per-modifier overrides, direction changes, and bitmap-alpha masks. The Android View lab demonstrates the equivalent `ViewOverlay` lifecycle, content-driven `TextView` bars, per-activation appearance, circle slots, and `ImageView` own-image masks.
+The Compose lab demonstrates inherited appearance, shape clipping, multiline bars, per-modifier overrides, direction changes, and bitmap-alpha masks.
 
-The **Image styles** section uses the selected renderer and retains its controls when switching between Compose and Views:
+The **Image styles** section demonstrates Compose image rendering:
 
 - Compare **Original** and **Tint** in outlined 96 × 96 dp slots. The colored sample includes transparent margins and a translucent shape.
 - Tap **Image: … · Swap** to switch between 2:1 landscape and 2:3 portrait images while loading. The **Live updates** slot has only a 96 dp width, so its height changes between 48 and 144 dp.

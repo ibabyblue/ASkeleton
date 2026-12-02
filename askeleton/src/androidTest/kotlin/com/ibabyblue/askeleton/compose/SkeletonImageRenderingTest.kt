@@ -17,14 +17,12 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.ibabyblue.askeleton.SkeletonColor
 import com.ibabyblue.askeleton.SkeletonConfiguration
 import com.ibabyblue.askeleton.SkeletonFillMode
 import com.ibabyblue.askeleton.SkeletonImageBaseStyle
 import com.ibabyblue.askeleton.SkeletonImageConfiguration
-import com.ibabyblue.askeleton.view.SkeletonImageView
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -65,7 +63,7 @@ public class SkeletonImageRenderingTest {
     }
 
     @Test
-    public fun singleGradientPeakAlphaMatchesViewRenderer() {
+    public fun singleGradientPeakPreservesConfiguredAlpha() {
         val mask = Bitmap.createBitmap(100, 40, Bitmap.Config.ARGB_8888).apply {
             eraseColor(android.graphics.Color.WHITE)
         }.asImageBitmap()
@@ -107,31 +105,4 @@ public class SkeletonImageRenderingTest {
         org.junit.Assert.assertTrue(color.green in 0.15f..0.42f)
     }
 
-    @Test
-    public fun nativeImageSlotAnimatesAndRestoresTintOnDisable() {
-        compose.mainClock.autoAdvance = false
-        val bitmap = Bitmap.createBitmap(20, 20, Bitmap.Config.ARGB_8888).apply {
-            eraseColor(android.graphics.Color.BLUE)
-        }
-        var slot: SkeletonImageView? = null
-        compose.setContent {
-            Box(Modifier.background(Color.Black)) {
-                AndroidView(factory = { context ->
-                    SkeletonImageView(context).also {
-                        slot = it
-                        it.image = bitmap
-                        it.configuration = SkeletonImageConfiguration(
-                            SkeletonImageBaseStyle.Tint(SkeletonColor(1f, 0f, 0f, 0.2f)),
-                            SkeletonColor(1f, 1f, 1f, 0.8f))
-                        it.isActive = true
-                    }
-                }, modifier = Modifier.size(40.dp).testTag("native"))
-            }
-        }
-        compose.mainClock.advanceTimeByFrame()
-        compose.runOnIdle { slot!!.isActive = false }
-        val pixels = compose.onNodeWithTag("native").captureToImage().toPixelMap()
-        assertEquals(0.2f, pixels[pixels.width / 2, pixels.height / 2].red, 0.02f)
-        assertEquals(0f, pixels[pixels.width / 2, pixels.height / 2].blue, 0.02f)
-    }
 }

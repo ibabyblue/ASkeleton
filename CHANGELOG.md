@@ -4,6 +4,10 @@ All notable changes to ASkeleton are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses semantic versioning.
 
+## [0.2.1] - 2026-12-02
+
+- Breaking API removal: use Compose modifiers and `SkeletonImage`. Removed View overlays, global View appearance, and `SkeletonImageView`.
+
 ## [0.2.0] - 2026-10-08
 
 ### Added
@@ -40,3 +44,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 [0.2.0]: https://github.com/ibabyblue/ASkeleton/compare/0.1.1...0.2.0
 [0.1.1]: https://github.com/ibabyblue/ASkeleton/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/ibabyblue/ASkeleton/releases/tag/0.1.0
+
+[0.2.1]: https://github.com/ibabyblue/ASkeleton/compare/0.2.0...0.2.1
